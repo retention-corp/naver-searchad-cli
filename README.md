@@ -1,5 +1,17 @@
 # 네이버 검색광고 CLI
 
+## 로그인 없이 바로 실행하기
+
+**[맥 공용 ZIP](https://github.com/retention-corp/naver-searchad-cli/releases/download/v0.1.0-dev/naver-searchad-macos.zip) · [윈도우 x64 ZIP](https://github.com/retention-corp/naver-searchad-cli/releases/download/v0.1.0-dev/naver-searchad-windows-x64.zip) · [윈도우 ARM64 ZIP](https://github.com/retention-corp/naver-searchad-cli/releases/download/v0.1.0-dev/naver-searchad-windows-arm64.zip)**
+
+1. 브라우저에서 위 링크로 ZIP을 받습니다. GitHub 로그인이나 AI 앱의 GitHub 연결, Git·Go 설치는 필요 없습니다. 맥은 애플 실리콘과 인텔이 같은 파일을 씁니다.
+2. 압축을 풀고 `시작하기.txt`를 엽니다. 실행 파일이 있는 폴더에서 터미널 또는 파워셸을 엽니다.
+3. 맥은 `./naver-searchad keywords compare --demo 커피 원두 콜드브루`, 윈도우는 `.\naver-searchad.exe keywords compare --demo 커피 원두 콜드브루`를 실행합니다. `"mode": "demo"`와 `"status": "ok"`가 보이면 정상입니다.
+
+데모는 오프라인에서 합성 데이터로 실행됩니다. 실조회는 [본인 계정의 네이버 검색광고 API 인증 정보](#실제-계정-연결)가 필요합니다. 맥은 애플 공증을 받지 않았고 윈도우는 배포자 서명이 없습니다. 기기 정책이 실행을 제한하면 관리자에게 확인하세요. [개발판 안내와 파일 검증값](https://github.com/retention-corp/naver-searchad-cli/releases/tag/v0.1.0-dev)
+
+## 지원 범위
+
 네이버 검색광고 계정의 광고 운영, 입찰 예측, 전환 분석, 비즈머니, 보고서를 터미널에서 다룹니다. 개발 버전은 0.1.0-dev입니다. [공식 API 문서](https://naver.github.io/searchad-apidoc/)의 공개 작업 125개를 33개 그룹으로 묶었습니다. 동일한 경로도 조회 조건이나 메서드가 다르면 별도 작업으로 셉니다.
 
 네이버의 공식 배포 프로그램이 아닙니다. 현재 버전은 공개 작업 125개의 요청 생성과 모의 전송을 테스트했습니다. 실제 광고 계정에서는 키워드 조회를 검증했습니다. 변경·삭제 명령은 미리보기로 대상과 요청 내용을 먼저 확인하세요.
