@@ -1,0 +1,3883 @@
+{
+  "definitions": {
+    "estimate": {
+      "KeyAndPosition": {
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "NPLARequest": {
+        "properties": {
+          "device": {
+            "enum": [
+              "PC",
+              "MOBILE"
+            ],
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "NpcKeyAndPosition": {
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "position": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "NpcRequestAveragePositionBid": {
+        "properties": {
+          "device": {
+            "enum": [
+              "PC",
+              "MOBILE"
+            ],
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/definitions/NpcKeyAndPosition"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "NpcRequestMinMaxBid": {
+        "properties": {
+          "device": {
+            "enum": [
+              "PC",
+              "MOBILE"
+            ],
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "NpcRequestPerformance": {
+        "properties": {
+          "device": {
+            "enum": [
+              "PC",
+              "MOBILE",
+              "BOTH"
+            ],
+            "type": "string"
+          },
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "level": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Request": {
+        "properties": {
+          "device": {
+            "enum": [
+              "PC",
+              "MOBILE"
+            ],
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "period": {
+            "enum": [
+              "DAY",
+              "MONTH"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "RequestPerformance": {
+        "properties": {
+          "bids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "device": {
+            "enum": [
+              "PC",
+              "MOBILE",
+              "BOTH"
+            ],
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "RequestPerformanceBulk": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/definitions/RequestPerformanceBulkItem"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "RequestPerformanceBulkItem": {
+        "properties": {
+          "bid": {
+            "type": "integer"
+          },
+          "device": {
+            "enum": [
+              "PC",
+              "MOBILE",
+              "BOTH"
+            ],
+            "type": "string"
+          },
+          "keyword": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "RequestWithPosition": {
+        "properties": {
+          "device": {
+            "enum": [
+              "PC",
+              "MOBILE"
+            ],
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/definitions/KeyAndPosition"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "master-report": {
+      "RequestJob": {
+        "properties": {
+          "fromTime": {
+            "format": "dateTime",
+            "type": "string"
+          },
+          "item": {
+            "enum": [
+              "Campaign",
+              "CampaignBudget",
+              "BusinessChannel",
+              "Adgroup",
+              "AdgroupBudget",
+              "Keyword",
+              "Ad",
+              "AdExtension",
+              "Qi",
+              "Label",
+              "LabelRef",
+              "Media",
+              "Biz",
+              "SeasonalEvent",
+              "ShoppingProduct",
+              "ContentsAd",
+              "PlaceAd",
+              "CatalogAd",
+              "AdQi",
+              "ProductGroup",
+              "ProductGroupRel",
+              "BrandAd",
+              "BrandThumbnailAd",
+              "BrandBannerAd",
+              "Criterion",
+              "SharedBudget",
+              "Asset",
+              "AdAssetLink",
+              "RsaAd",
+              "HospitalAd"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "ncc-heroes-ncc": {
+      "AdAssetRequest": {
+        "properties": {
+          "assetData": {
+            "$ref": "#/definitions/JsonNode"
+          },
+          "inspectRequestMsg": {
+            "type": "string"
+          },
+          "linkType": {
+            "enum": [
+              "HEADLINE",
+              "DESCRIPTION"
+            ],
+            "type": "string"
+          },
+          "pin": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AdExtensionRequest": {
+        "properties": {
+          "adExtension": {
+            "$ref": "#/definitions/JsonNode"
+          },
+          "enable": {
+            "type": "boolean"
+          },
+          "inspectRequestMsg": {
+            "type": "string"
+          },
+          "mobileChannelId": {
+            "hidden-update": true,
+            "required-create": true,
+            "type": "string"
+          },
+          "nccAdExtensionId": {
+            "hidden-create": true,
+            "required-update": true,
+            "type": "string"
+          },
+          "ownerId": {
+            "hidden-update": true,
+            "required-create": true,
+            "type": "string"
+          },
+          "pcChannelId": {
+            "hidden-update": true,
+            "required-create": true,
+            "type": "string"
+          },
+          "periodEndDt": {
+            "type": "string"
+          },
+          "periodStartDt": {
+            "type": "string"
+          },
+          "preNccAdExtensionId": {
+            "type": "string"
+          },
+          "schedule": {
+            "$ref": "#/definitions/JsonNode",
+            "hidden-update": true,
+            "required-create": true
+          },
+          "type": {
+            "enum": [
+              "PHONE",
+              "LOCATION",
+              "BOOKING",
+              "TALK",
+              "CALCULATION",
+              "HEADLINE",
+              "DESCRIPTION",
+              "SUB_LINKS",
+              "PRICE_LINKS",
+              "PROMOTION",
+              "SHOPPING_EXTRA",
+              "POWER_LINK_IMAGE",
+              "IMAGE_SUB_LINKS",
+              "PLACE",
+              "CATALOG_RELEASE_DATE",
+              "CATALOG_EXTRA",
+              "CATALOG_DETAIL",
+              "CATALOG_IMAGE",
+              "CATALOG_PROMOTION",
+              "CATALOG_EVENT",
+              "CATALOG_MOVIE",
+              "CATALOG_PURCHASE_CONDITION",
+              "CATALOG_BRAND_MESSAGE",
+              "NAVER_TV_VIDEO",
+              "NAVER_BLOG_REVIEW",
+              "SHOPPING_BRAND_VIDEO",
+              "SHOPPING_BRAND_IMAGE",
+              "SHOPPING_BRAND_BROADCAST",
+              "PLACE_SMART_ORDER",
+              "SHOPPING_BRAND_EVENT",
+              "PLACE_BEAUTY_STYLE",
+              "DESCRIPTION_EXTRA",
+              "SHOPPING_BRAND_DAY",
+              "SHOPPING_WEB",
+              "WEBSITE_INFO",
+              "TALKTALK_CONSULTATION"
+            ],
+            "hidden-update": true,
+            "required-create": true,
+            "type": "string"
+          },
+          "usePeriod": {
+            "type": "boolean"
+          },
+          "userLock": {
+            "hidden-update": true,
+            "required-create": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enable"
+        ],
+        "type": "object"
+      },
+      "AdRequest": {
+        "properties": {
+          "ad": {
+            "$ref": "#/definitions/JsonNode",
+            "hidden-update": true,
+            "required-create": true
+          },
+          "adAttr": {
+            "$ref": "#/definitions/JsonNode",
+            "hidden-create": true,
+            "required-update": true
+          },
+          "assets": {
+            "items": {
+              "$ref": "#/definitions/AdAssetRequest"
+            },
+            "type": "array"
+          },
+          "customerId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "nccAdId": {
+            "hidden-create": true,
+            "required-update": true,
+            "type": "string"
+          },
+          "nccAdgroupId": {
+            "hidden-update": true,
+            "required-create": true,
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "TEXT_45",
+              "SHOPPING_PRODUCT_AD",
+              "CONTENTS_AD_INFORMATION",
+              "CONTENTS_AD_PRODUCT",
+              "BRAND_SEARCH_AD",
+              "PLACE_AD",
+              "CATALOG_AD",
+              "SHOPPING_BRAND_AD",
+              "LOCAL_AD",
+              "SHOPPING_BRAND_IMAGE_THUMBNAIL_AD",
+              "SHOPPING_BRAND_IMAGE_BANNER_AD",
+              "BRAND_SEARCH_NEW_AD",
+              "RSA_AD",
+              "MEDICAL_AD",
+              "DOOH_AD",
+              "ADVOOST_PLACE_AD"
+            ],
+            "hidden-update": true,
+            "required-create": true,
+            "type": "string"
+          },
+          "userLock": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "AdgroupRequest": {
+        "properties": {
+          "adRollingType": {
+            "enum": [
+              "ROUND_ROBIN",
+              "PERFORMANCE"
+            ],
+            "type": "string"
+          },
+          "adgroupAttrJson": {
+            "$ref": "#/definitions/JsonNode",
+            "hidden-update": true
+          },
+          "adgroupType": {
+            "enum": [
+              "WEB_SITE",
+              "SHOPPING",
+              "INFORMATION",
+              "PRODUCT",
+              "BRAND_SEARCH",
+              "PLACE",
+              "CATALOG",
+              "BRAND_ZONE",
+              "SHOPPING_BRAND",
+              "LOCAL_AD",
+              "BRAND_NEW",
+              "DOOH"
+            ],
+            "type": "string"
+          },
+          "aiAdsOptIn": {
+            "type": "boolean"
+          },
+          "autobidStrategy": {
+            "$ref": "#/definitions/AutobidStrategyRequest"
+          },
+          "bidAmt": {
+            "format": "int32",
+            "required-update": true,
+            "type": "integer"
+          },
+          "contentsNetworkBidAmt": {
+            "format": "int32",
+            "required-update": true,
+            "type": "integer"
+          },
+          "contentsNetworkBidWeight": {
+            "format": "int32",
+            "required-update": true,
+            "type": "integer"
+          },
+          "customerId": {
+            "format": "int64",
+            "required-create": true,
+            "type": "integer"
+          },
+          "dailyBudget": {
+            "format": "int64",
+            "required-update": true,
+            "type": "integer"
+          },
+          "expSearchBudgetRatio": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "keywordGroup": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "keywordGroupCategoryId": {
+            "type": "string"
+          },
+          "mobileChannelId": {
+            "required-create": true,
+            "type": "string"
+          },
+          "mobileNetworkBidWeight": {
+            "format": "int32",
+            "required-update": true,
+            "type": "integer"
+          },
+          "name": {
+            "required-create": true,
+            "type": "string"
+          },
+          "nccAdgroupId": {
+            "hidden-create": true,
+            "required-update": true,
+            "type": "string"
+          },
+          "nccCampaignId": {
+            "required-create": true,
+            "type": "string"
+          },
+          "nccProductGroupId": {
+            "type": "string"
+          },
+          "pcChannelId": {
+            "required-create": true,
+            "type": "string"
+          },
+          "pcNetworkBidWeight": {
+            "format": "int32",
+            "required-update": true,
+            "type": "integer"
+          },
+          "sharedBudgetId": {
+            "type": "string"
+          },
+          "sharedBudgetName": {
+            "type": "string"
+          },
+          "sharedDailyBudget": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "sharedExpSearchBudgetRatio": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "systemBiddingType": {
+            "enum": [
+              "NONE",
+              "ML"
+            ],
+            "type": "string"
+          },
+          "targets": {
+            "items": {
+              "$ref": "#/definitions/TargetRequest"
+            },
+            "type": "array"
+          },
+          "useCntsNetworkBidAmt": {
+            "required-update": true,
+            "type": "boolean"
+          },
+          "useCntsNetworkBidWeight": {
+            "required-update": true,
+            "type": "boolean"
+          },
+          "useDailyBudget": {
+            "required-update": true,
+            "type": "boolean"
+          },
+          "useExpSearch": {
+            "type": "boolean"
+          },
+          "userLock": {
+            "required-update": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "AdgroupRestrictKwd": {
+        "properties": {
+          "delFlag": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          },
+          "keyword": {
+            "type": "string"
+          },
+          "nccAdgroupId": {
+            "hidden-create": true,
+            "type": "string"
+          },
+          "nccAdgroupRestrictKwdId": {
+            "hidden-create": true,
+            "type": "string"
+          },
+          "regTm": {
+            "type": "string"
+          },
+          "resultStatus": {
+            "$ref": "#/definitions/ResultStatus"
+          },
+          "type": {
+            "enum": [
+              "KEYWORD_PLUS_RESTRICT",
+              "EXP_SEARCH",
+              "EXP_SEARCH_SUBSTRING"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AutobidStrategyRequest": {
+        "properties": {
+          "autobidBidGoal": {
+            "enum": [
+              "NONE",
+              "MAX_CLICK",
+              "MAX_CONV",
+              "MAX_CONV_VALUE",
+              "TARGET_CPA",
+              "TARGET_IMPRESSIONSHARE"
+            ],
+            "required-create": true,
+            "required-update": true,
+            "type": "string"
+          },
+          "autobidBidStrategy": {
+            "enum": [
+              "NO_CAP",
+              "BID_CAP",
+              "COST_CAP",
+              "FIXED_BID",
+              "TARGET_ROAS"
+            ],
+            "required-create": true,
+            "required-update": true,
+            "type": "string"
+          },
+          "autobidBidStrategyValue": {
+            "required-create": true,
+            "required-update": true,
+            "type": "number"
+          },
+          "autobidBidType": {
+            "enum": [
+              "CPC",
+              "CPM",
+              "CPV",
+              "CPT"
+            ],
+            "required-create": true,
+            "required-update": true,
+            "type": "string"
+          },
+          "autobidTargetId": {
+            "required-create": true,
+            "required-update": true,
+            "type": "string"
+          },
+          "autobidTargetType": {
+            "enum": [
+              "CMP",
+              "GRP",
+              "PDG"
+            ],
+            "required-create": true,
+            "required-update": true,
+            "type": "string"
+          },
+          "customerId": {
+            "format": "int64",
+            "hidden-create": true,
+            "required-update": true,
+            "type": "integer"
+          },
+          "isAutobidActive": {
+            "required-create": true,
+            "required-update": true,
+            "type": "boolean"
+          },
+          "nccAutobidStrategyId": {
+            "hidden-create": true,
+            "required-update": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "BusinessChannel": {
+        "properties": {
+          "adultStatus": {
+            "enum": [
+              "NOT_ADULT_URL",
+              "ADULT_URL",
+              "SEMI_ADULT_URL"
+            ],
+            "type": "string"
+          },
+          "blackStatus": {
+            "enum": [
+              "WHITE_URL",
+              "BLACK_URL"
+            ],
+            "type": "string"
+          },
+          "businessInfo": {
+            "type": "string"
+          },
+          "channelKey": {
+            "hidden-create": true,
+            "hidden-update": true,
+            "type": "string"
+          },
+          "channelTp": {
+            "enum": [
+              "SITE",
+              "PHONE",
+              "ADDRESS",
+              "BOOKING",
+              "TALK",
+              "CONTENTS",
+              "PLACE",
+              "CATALOG"
+            ],
+            "type": "string"
+          },
+          "customerId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "editTm": {
+            "type": "string"
+          },
+          "firstChargeTm": {
+            "type": "string"
+          },
+          "inspectRequestMsg": {
+            "type": "string"
+          },
+          "inspectRequestTm": {
+            "type": "string"
+          },
+          "inspectTm": {
+            "type": "string"
+          },
+          "mobileInspectStatus": {
+            "enum": [
+              "UNDER_REVIEW",
+              "APPROVED",
+              "ELIGIBLE",
+              "PENDING",
+              "DENIED"
+            ],
+            "hidden-create": true,
+            "hidden-update": true,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "nccBusinessChannelId": {
+            "hidden-create": true,
+            "required-update": true,
+            "type": "string"
+          },
+          "pcInspectStatus": {
+            "enum": [
+              "UNDER_REVIEW",
+              "APPROVED",
+              "ELIGIBLE",
+              "PENDING",
+              "DENIED"
+            ],
+            "hidden-create": true,
+            "hidden-update": true,
+            "type": "string"
+          },
+          "regTm": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ELIGIBLE",
+              "LIMITED_ELIGIBLE",
+              "PAUSED",
+              "DELETED"
+            ],
+            "hidden-create": true,
+            "hidden-update": true,
+            "type": "string"
+          },
+          "statusReason": {
+            "enum": [
+              "ELIGIBLE",
+              "CAMPAIGN_DELETED",
+              "CAMPAIGN_PAUSED",
+              "CAMPAIGN_PENDING",
+              "CAMPAIGN_ENDED",
+              "CAMPAIGN_LIMITED_BY_BUDGET",
+              "CAMPAIGN_LIMITED_BY_SHARED_BUDGET",
+              "BUSINESS_CHANNEL_PAUSED",
+              "BUSINESS_CHANNEL_DISAPPROVED",
+              "BUSINESS_CHANNEL_UNDER_REVIEW",
+              "BUSINESS_CHANNEL_ABNORMAL_INTERLOCK",
+              "PC_BUSINESS_CHANNEL_APPROVED",
+              "PC_BUSINESS_CHANNEL_DISAPPROVED",
+              "PC_BUSINESS_CHANNEL_ABNORMAL_INTERLOCK",
+              "PC_BUSINESS_CHANNEL_UNDER_REVIEW",
+              "MOBILE_BUSINESS_CHANNEL_APPROVED",
+              "MOBILE_BUSINESS_CHANNEL_DISAPPROVED",
+              "MOBILE_BUSINESS_CHANNEL_ABNORMAL_INTERLOCK",
+              "MOBILE_BUSINESS_CHANNEL_UNDER_REVIEW",
+              "GROUP_DELETED",
+              "GROUP_PAUSED",
+              "GROUP_LIMITED_BY_BUDGET",
+              "GROUP_LIMITED_BY_SHARED_BUDGET",
+              "GROUP_PAUSED_BY_INVALID_TARGET",
+              "KEYWORD_DELETED",
+              "KEYWORD_PAUSED",
+              "KEYWORD_DISAPPROVED",
+              "KEYWORD_DENIED",
+              "KEYWORD_UNDER_REVIEW",
+              "AD_DELETED",
+              "AD_PAUSED",
+              "AD_ABNORMAL_INTERLOCK",
+              "AD_DISAPPROVED",
+              "AD_UNDER_REVIEW",
+              "AD_NOT_ENOUGH_ASSETS",
+              "SHARED_BUDGET_LIMITED_BY_BUDGET",
+              "SHARED_BUDGET_DELETED",
+              "AD_EXTENSION_DELETED",
+              "AD_EXTENSION_PAUSED",
+              "AD_EXTENSION_NOT_SCHEDULED",
+              "AD_EXTENSION_DISAPPROVED",
+              "AD_EXTENSION_UNDER_REVIEW",
+              "AD_EXTENSION_PENDING",
+              "AD_EXTENSION_ABNORMAL_INTERLOCK",
+              "LACK_OF_ACCOUNT_BALANCE",
+              "REFUND_IN_PROGRESS",
+              "ENABLED",
+              "ASSET_DELETED",
+              "ASSET_DISAPPROVED",
+              "ASSET_UNDER_REVIEW"
+            ],
+            "hidden-create": true,
+            "hidden-update": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "CampaignRequest": {
+        "properties": {
+          "campaignTp": {
+            "enum": [
+              "WEB_SITE",
+              "SHOPPING",
+              "POWER_CONTENTS",
+              "BRAND_SEARCH",
+              "PLACE"
+            ],
+            "hidden-update": true,
+            "required-create": true,
+            "type": "string"
+          },
+          "customerId": {
+            "format": "int64",
+            "required-create": true,
+            "type": "integer"
+          },
+          "dailyBudget": {
+            "format": "int64",
+            "hidden-update": true,
+            "type": "integer"
+          },
+          "deliveryMethod": {
+            "enum": [
+              "ACCELERATED",
+              "STANDARD"
+            ],
+            "hidden-update": true,
+            "type": "string"
+          },
+          "name": {
+            "hidden-update": true,
+            "required-create": true,
+            "type": "string"
+          },
+          "nccCampaignId": {
+            "hidden-create": true,
+            "required-update": true,
+            "type": "string"
+          },
+          "periodEndDt": {
+            "type": "string"
+          },
+          "periodStartDt": {
+            "type": "string"
+          },
+          "sharedBudgetDeliveryMethod": {
+            "enum": [
+              "ACCELERATED",
+              "STANDARD"
+            ],
+            "type": "string"
+          },
+          "sharedBudgetId": {
+            "type": "string"
+          },
+          "sharedBudgetName": {
+            "type": "string"
+          },
+          "sharedDailyBudget": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "trackingMode": {
+            "enum": [
+              "TRACKING_DISABLED",
+              "AUTO_TRACKING_MODE",
+              "PASS_THROUGH_SITE_MODE"
+            ],
+            "type": "string"
+          },
+          "trackingUrl": {
+            "type": "string"
+          },
+          "trackingUrlCustomParams": {
+            "$ref": "#/definitions/JsonNode"
+          },
+          "useDailyBudget": {
+            "hidden-update": true,
+            "type": "boolean"
+          },
+          "usePeriod": {
+            "type": "boolean"
+          },
+          "userLock": {
+            "required-update": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "CriterionRequest": {
+        "properties": {
+          "bidWeight": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "customerId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "dictionaryCode": {
+            "type": "string"
+          },
+          "enable": {
+            "type": "boolean"
+          },
+          "negative": {
+            "type": "boolean"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "SD",
+              "RL",
+              "RP",
+              "DV",
+              "AG",
+              "GN",
+              "AD",
+              "CA"
+            ],
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "JsonNode": {
+        "type": "object"
+      },
+      "KeywordRequest": {
+        "properties": {
+          "attr": {
+            "$ref": "#/definitions/JsonNode",
+            "hidden-create": true,
+            "required-update": true
+          },
+          "bidAmt": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "customerId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "inspectRequestMsg": {
+            "type": "string"
+          },
+          "inspectStatus": {
+            "enum": [
+              "UNDER_REVIEW",
+              "APPROVED",
+              "ELIGIBLE",
+              "PENDING",
+              "DENIED"
+            ],
+            "type": "string"
+          },
+          "keyword": {
+            "hidden-update": true,
+            "required-create": true,
+            "type": "string"
+          },
+          "links": {
+            "$ref": "#/definitions/JsonNode"
+          },
+          "nccAdgroupId": {
+            "hidden-create": true,
+            "required-update": true,
+            "type": "string"
+          },
+          "nccCampaignId": {
+            "type": "string"
+          },
+          "nccKeywordId": {
+            "hidden-create": true,
+            "required-update": true,
+            "type": "string"
+          },
+          "useGroupBidAmt": {
+            "type": "boolean"
+          },
+          "userLock": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "Label": {
+        "properties": {
+          "color": {
+            "type": "string"
+          },
+          "customerId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "editTm": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "nccLabelId": {
+            "type": "string"
+          },
+          "regTm": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "LabelRef": {
+        "properties": {
+          "customerId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "editTm": {
+            "type": "string"
+          },
+          "enable": {
+            "type": "boolean"
+          },
+          "nccLabelId": {
+            "type": "string"
+          },
+          "refId": {
+            "type": "string"
+          },
+          "refTp": {
+            "enum": [
+              "ADGROUP",
+              "AD",
+              "KEYWORD",
+              "AD_EXTENSION"
+            ],
+            "type": "string"
+          },
+          "regTm": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ManagedKeywordRequest": {
+        "properties": {
+          "disablePattern": {
+            "type": "boolean"
+          },
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "ResultStatus": {
+        "properties": {
+          "code": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "SharedBudgetRequest": {
+        "properties": {
+          "adgroupList": {
+            "items": {
+              "$ref": "#/definitions/AdgroupRequest"
+            },
+            "type": "array"
+          },
+          "budgetLock": {
+            "type": "boolean"
+          },
+          "campaignList": {
+            "items": {
+              "$ref": "#/definitions/CampaignRequest"
+            },
+            "type": "array"
+          },
+          "customerId": {
+            "format": "int64",
+            "required-create": true,
+            "type": "integer"
+          },
+          "dailyBudget": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "deliveryMethod": {
+            "enum": [
+              "ACCELERATED",
+              "STANDARD"
+            ],
+            "type": "string"
+          },
+          "editTm": {
+            "type": "string"
+          },
+          "expSearchBudgetRatio": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "numberInUse": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "ownerType": {
+            "enum": [
+              "CAMPAIGN",
+              "ADGROUP"
+            ],
+            "type": "string"
+          },
+          "regTm": {
+            "type": "string"
+          },
+          "sharedBudgetId": {
+            "hidden-create": true,
+            "required-update": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "TargetRequest": {
+        "properties": {
+          "nccTargetId": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "target": {
+            "$ref": "#/definitions/JsonNode"
+          },
+          "targetTp": {
+            "enum": [
+              "TIME_WEEKLY_TARGET",
+              "REGIONAL_TARGET",
+              "MEDIA_TARGET",
+              "PC_MOBILE_TARGET",
+              "RESTRICT_KEYWORD_TARGET",
+              "NON_SEARCH_KEYWORD_TARGET",
+              "GENDER_TARGET",
+              "AGE_TARGET",
+              "PERIOD_TARGET",
+              "AD_TAG",
+              "GENDER_WEIGHT_TARGET",
+              "PLACE_ADGROUP_TAG"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "ncc-heroes-tool": {
+      "Analytics": {
+        "properties": {
+          "adviceStatus": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "analyticsId": {
+            "type": "string"
+          },
+          "analyticsIntallType": {
+            "enum": [
+              "CTS_SCRIPT_INSTALL_TP_AGENCY",
+              "CTS_SCRIPT_INSTALL_TP_CUSTOMER"
+            ],
+            "type": "string"
+          },
+          "analyticsMallType": {
+            "enum": [
+              "CTS_MALL_TP_GENERAL_MALL",
+              "CTS_MALL_TP_MOBILE_FARMS"
+            ],
+            "type": "string"
+          },
+          "analyticsStatus": {
+            "enum": [
+              "CTS_OFF",
+              "CTS_UNSERVICEABILITY",
+              "CTS_OLD_SERVICE_REQUESTED",
+              "CTS_OLD_SERVICE_ON",
+              "CTS_MOD_OLD_PARTNER",
+              "CTS_FAIL_INSTALLTION",
+              "CTS_REQUESTED",
+              "CTS_MOD_PARTNER",
+              "CTS_ON",
+              "CTS_OLD_SERVICE_CLOSED",
+              "CTS_SERVICE_CLOSED"
+            ],
+            "type": "string"
+          },
+          "businessInfo": {
+            "type": "string"
+          },
+          "convertDays": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "convertTp": {
+            "type": "string"
+          },
+          "convertTp1": {
+            "type": "string"
+          },
+          "convertTp2": {
+            "type": "string"
+          },
+          "convertTp3": {
+            "type": "string"
+          },
+          "convertTp4": {
+            "type": "string"
+          },
+          "convertTp5": {
+            "type": "string"
+          },
+          "ctsUrlJobDesc": {
+            "type": "string"
+          },
+          "ctsUrlJobDt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "customerId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "editTm": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "extraDesc": {
+            "type": "string"
+          },
+          "finishTm": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "installTp": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "isMobileFarms": {
+            "type": "boolean"
+          },
+          "isPossibleApply": {
+            "type": "boolean"
+          },
+          "mallId": {
+            "type": "string"
+          },
+          "mallTp": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "naAccountId": {
+            "type": "string"
+          },
+          "nccBusinessChannelId": {
+            "type": "string"
+          },
+          "partnerId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "partnerName": {
+            "type": "string"
+          },
+          "partnerPhone": {
+            "type": "string"
+          },
+          "picEmail": {
+            "type": "string"
+          },
+          "picName": {
+            "type": "string"
+          },
+          "picPhone": {
+            "type": "string"
+          },
+          "regTm": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "resultCode": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "siteName": {
+            "type": "string"
+          },
+          "statusTp": {
+            "enum": [
+              "CTS_OFF",
+              "CTS_UNSERVICEABILITY",
+              "CTS_OLD_SERVICE_REQUESTED",
+              "CTS_OLD_SERVICE_ON",
+              "CTS_MOD_OLD_PARTNER",
+              "CTS_FAIL_INSTALLTION",
+              "CTS_REQUESTED",
+              "CTS_MOD_PARTNER",
+              "CTS_ON",
+              "CTS_OLD_SERVICE_CLOSED",
+              "CTS_SERVICE_CLOSED"
+            ],
+            "type": "string"
+          },
+          "tmpAccountId": {
+            "type": "string"
+          },
+          "viewUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "Document": {
+        "properties": {
+          "businessChannelId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "customerId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "filePath": {
+            "type": "string"
+          },
+          "inputTp": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "nccFile": {
+            "$ref": "#/definitions/NccFile"
+          },
+          "regTm": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "regUserId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "regUserName": {
+            "type": "string"
+          },
+          "savedFileName": {
+            "type": "string"
+          },
+          "siteName": {
+            "type": "string"
+          },
+          "tmpIssuedFileId": {
+            "type": "string"
+          },
+          "urlDocId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "urlDoctpId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "urlDoctpName": {
+            "type": "string"
+          },
+          "urlId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "userFileName": {
+            "type": "string"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "userTp": {
+            "format": "int32",
+            "type": "integer"
+          }
+        }
+      },
+      "IpExclusion": {
+        "properties": {
+          "customerId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "filterIp": {
+            "type": "string"
+          },
+          "ipFilterId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "loginId": {
+            "type": "string"
+          },
+          "memo": {
+            "type": "string"
+          },
+          "regTm": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "userId": {
+            "format": "int64",
+            "type": "integer"
+          }
+        }
+      },
+      "NccFile": {
+        "properties": {
+          "fileExt": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "filePath": {
+            "type": "string"
+          },
+          "fileSize": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "fileType": {
+            "type": "string"
+          },
+          "image": {
+            "type": "boolean"
+          },
+          "imageHeight": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "imageWidth": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "savedFileName": {
+            "type": "string"
+          },
+          "tmpIssuedFileId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ncc-report": {
+      "StatReportJob": {
+        "properties": {
+          "reportTp": {
+            "enum": [
+              "AD",
+              "AD_DETAIL",
+              "AD_CONVERSION",
+              "AD_CONVERSION_DETAIL",
+              "ADEXTENSION",
+              "ADEXTENSION_CONVERSION",
+              "EXPKEYWORD",
+              "SHOPPINGKEYWORD_DETAIL",
+              "SHOPPINGKEYWORD_CONVERSION_DETAIL",
+              "SHOPPINGBRANDPRODUCT",
+              "SHOPPINGBRANDPRODUCT_CONVERSION",
+              "CRITERION",
+              "CRITERION_CONVERSION"
+            ],
+            "type": "string"
+          },
+          "statDt": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "hidden": [
+    "GET /tool/client-ip",
+    "GET /tool/ip-exclusion-histories{?page,rpp,searchStartDate,searchEndDate}"
+  ],
+  "operations": {
+    "ad-accounts list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "page",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "in": "query",
+          "name": "size",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "path": "/ad-accounts",
+      "source": "atower",
+      "template": "/ad-accounts"
+    },
+    "ad-accounts members": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "adAccountNo",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "path": "/ad-accounts/{adAccountNo}/members",
+      "source": "atower",
+      "template": "/ad-accounts/{adAccountNo}/members"
+    },
+    "ad-extensions by-ids": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/ad-extensions",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ad-extensions{?ids}"
+    },
+    "ad-extensions by-label": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "nccLabelId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/ad-extensions",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ad-extensions{?nccLabelId}"
+    },
+    "ad-extensions by-owner": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "ownerId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/ad-extensions",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ad-extensions{?ownerId}"
+    },
+    "ad-extensions create": {
+      "body": {
+        "$ref": "#/definitions/AdExtensionRequest"
+      },
+      "effect": "write",
+      "method": "POST",
+      "params": [],
+      "path": "/ncc/ad-extensions",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ad-extensions"
+    },
+    "ad-extensions delete": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "path",
+          "name": "adExtensionId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/ad-extensions/{adExtensionId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ad-extensions/{adExtensionId}"
+    },
+    "ad-extensions get": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "adExtensionId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/ad-extensions/{adExtensionId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ad-extensions/{adExtensionId}"
+    },
+    "ad-extensions update": {
+      "body": {
+        "$ref": "#/definitions/AdExtensionRequest"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "path",
+          "name": "adExtensionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "fields",
+          "required": false,
+          "type": "array"
+        }
+      ],
+      "path": "/ncc/ad-extensions/{adExtensionId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ad-extensions/{adExtensionId}{?fields}"
+    },
+    "ad-extensions update-many": {
+      "body": {
+        "items": {
+          "$ref": "#/definitions/AdExtensionRequest"
+        },
+        "type": "array"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "query",
+          "name": "fields",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/ad-extensions",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ad-extensions{?fields}"
+    },
+    "adgroups by-campaign": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "nccCampaignId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "baseSearchId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "recordSize",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "enum": [
+            "PREVIOUS",
+            "NEXT"
+          ],
+          "in": "query",
+          "name": "selector",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/adgroups",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/adgroups{?nccCampaignId,baseSearchId,recordSize,selector}"
+    },
+    "adgroups by-ids": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/adgroups",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/adgroups{?ids}"
+    },
+    "adgroups by-label": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "nccLabelId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/adgroups",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/adgroups{?nccLabelId}"
+    },
+    "adgroups by-shared-budget": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "sharedBudgetId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/adgroups/shared-budgets/{sharedBudgetId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/adgroups/shared-budgets/{sharedBudgetId}"
+    },
+    "adgroups create": {
+      "body": {
+        "$ref": "#/definitions/AdgroupRequest"
+      },
+      "effect": "write",
+      "method": "POST",
+      "params": [],
+      "path": "/ncc/adgroups",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/adgroups"
+    },
+    "adgroups delete": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "path",
+          "name": "adgroupId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/adgroups/{adgroupId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/adgroups/{adgroupId}"
+    },
+    "adgroups get": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "adgroupId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/adgroups/{adgroupId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/adgroups/{adgroupId}"
+    },
+    "adgroups update": {
+      "body": {
+        "$ref": "#/definitions/AdgroupRequest"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "path",
+          "name": "adgroupId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/adgroups/{adgroupId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/adgroups/{adgroupId}"
+    },
+    "adgroups update-fields": {
+      "body": {
+        "$ref": "#/definitions/AdgroupRequest"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "enum": [
+            "bidAmt",
+            "userLock",
+            "budget",
+            "networkBidWeight",
+            "targetLocation",
+            "targetTime",
+            "targetMedia",
+            "targetGender"
+          ],
+          "in": "query",
+          "name": "fields",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "in": "path",
+          "name": "adgroupId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/adgroups/{adgroupId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/adgroups/{adgroupId}{?fields}"
+    },
+    "ads by-adgroup": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "nccAdgroupId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/ads",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ads{?nccAdgroupId}"
+    },
+    "ads by-ids": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/ads",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ads{?ids}"
+    },
+    "ads copy": {
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "targetAdgroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "userLock",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/ads",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ads{?ids,targetAdgroupId,userLock}"
+    },
+    "ads create": {
+      "body": {
+        "$ref": "#/definitions/AdRequest"
+      },
+      "effect": "write",
+      "method": "POST",
+      "params": [],
+      "path": "/ncc/ads",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ads"
+    },
+    "ads delete": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "path",
+          "name": "adId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/ads/{adId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ads/{adId}"
+    },
+    "ads get": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "adId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/ads/{adId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ads/{adId}"
+    },
+    "ads update": {
+      "body": {
+        "$ref": "#/definitions/AdRequest"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "enum": [
+            "userLock",
+            "inspect"
+          ],
+          "in": "query",
+          "name": "fields",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "path",
+          "name": "adId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/ads/{adId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/ads/{adId}{?fields}"
+    },
+    "analytics create": {
+      "body": {
+        "items": {
+          "$ref": "#/definitions/Analytics"
+        },
+        "type": "array"
+      },
+      "effect": "write",
+      "method": "POST",
+      "params": [
+        {
+          "in": "query",
+          "name": "field",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/tool/analyticses",
+      "source": "ncc-heroes-tool",
+      "template": "/tool/analyticses{?field}"
+    },
+    "analytics list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "searchType",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/tool/analyticses",
+      "source": "ncc-heroes-tool",
+      "template": "/tool/analyticses{?searchType}"
+    },
+    "analytics update": {
+      "body": {
+        "items": {
+          "$ref": "#/definitions/Analytics"
+        },
+        "type": "array"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "query",
+          "name": "modifyType",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/tool/analyticses",
+      "source": "ncc-heroes-tool",
+      "template": "/tool/analyticses{?modifyType}"
+    },
+    "bill-recipient-histories latest": {
+      "effect": "read",
+      "method": "GET",
+      "params": [],
+      "path": "/tool/bill-recipient-histories/latest",
+      "source": "ncc-heroes-tool",
+      "template": "/tool/bill-recipient-histories/latest"
+    },
+    "bizmoney charge": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "searchStartDt",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "searchEndDt",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/billing/bizmoney/histories/charge",
+      "source": "ncc-heroes-billing",
+      "template": "/billing/bizmoney/histories/charge{?searchStartDt,searchEndDt}"
+    },
+    "bizmoney exhaust": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "searchStartDt",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "searchEndDt",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/billing/bizmoney/histories/exhaust",
+      "source": "ncc-heroes-billing",
+      "template": "/billing/bizmoney/histories/exhaust{?searchStartDt,searchEndDt}"
+    },
+    "bizmoney get": {
+      "effect": "read",
+      "method": "GET",
+      "params": [],
+      "path": "/billing/bizmoney",
+      "source": "ncc-heroes-billing",
+      "template": "/billing/bizmoney"
+    },
+    "bizmoney period": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "searchStartDt",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "searchEndDt",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/billing/bizmoney/histories/period",
+      "source": "ncc-heroes-billing",
+      "template": "/billing/bizmoney/histories/period{?searchStartDt,searchEndDt}"
+    },
+    "brand-contracts by-adgroup": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "adgroupId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/brand-new/contracts",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/brand-new/contracts{?adgroupId}"
+    },
+    "brand-contracts list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [],
+      "path": "/ncc/brand-new/contracts",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/brand-new/contracts"
+    },
+    "campaigns by-ids": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/campaigns",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/campaigns{?ids}"
+    },
+    "campaigns by-shared-budget": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "sharedBudgetId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/campaigns/shared-budgets/{sharedBudgetId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/campaigns/shared-budgets/{sharedBudgetId}"
+    },
+    "campaigns create": {
+      "body": {
+        "$ref": "#/definitions/CampaignRequest"
+      },
+      "effect": "write",
+      "method": "POST",
+      "params": [],
+      "path": "/ncc/campaigns",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/campaigns"
+    },
+    "campaigns delete": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "path",
+          "name": "campaignId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/campaigns/{campaignId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/campaigns/{campaignId}"
+    },
+    "campaigns delete-many": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "path": "/ncc/campaigns",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/campaigns{?ids}"
+    },
+    "campaigns get": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "campaignId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/campaigns/{campaignId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/campaigns/{campaignId}"
+    },
+    "campaigns list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "campaignType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "baseSearchId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "recordSize",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "enum": [
+            "PREVIOUS",
+            "NEXT"
+          ],
+          "in": "query",
+          "name": "selector",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/campaigns",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/campaigns{?campaignType,baseSearchId,recordSize,selector}"
+    },
+    "campaigns update": {
+      "body": {
+        "$ref": "#/definitions/CampaignRequest"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "enum": [
+            "userLock",
+            "budget",
+            "period"
+          ],
+          "in": "query",
+          "name": "fields",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "in": "path",
+          "name": "campaignId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/campaigns/{campaignId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/campaigns/{campaignId}{?fields}"
+    },
+    "channels by-ids": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/channels",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/channels{?ids}"
+    },
+    "channels by-type": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "enum": [
+            "SITE",
+            "PHONE",
+            "ADDRESS",
+            "BOOKING",
+            "TALK",
+            "MALL",
+            "CONTENTS",
+            "PLACE",
+            "CATALOG",
+            "NAVER_TV",
+            "BRAND_STORE",
+            "SHOPPING_BRAND"
+          ],
+          "in": "query",
+          "name": "channelTp",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/channels",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/channels{?channelTp}"
+    },
+    "channels create": {
+      "body": {
+        "$ref": "#/definitions/BusinessChannel"
+      },
+      "effect": "write",
+      "method": "POST",
+      "params": [],
+      "path": "/ncc/channels",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/channels"
+    },
+    "channels delete": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "path",
+          "name": "businessChannelId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/channels/{businessChannelId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/channels/{businessChannelId}"
+    },
+    "channels delete-many": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/channels",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/channels{?ids}"
+    },
+    "channels get": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "businessChannelId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/channels/{businessChannelId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/channels/{businessChannelId}"
+    },
+    "channels inspect": {
+      "body": {
+        "$ref": "#/definitions/BusinessChannel"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "path",
+          "name": "businessChannelId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/channels/{businessChannelId}/inspect",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/channels/{businessChannelId}/inspect"
+    },
+    "channels list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [],
+      "path": "/ncc/channels",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/channels"
+    },
+    "channels update": {
+      "body": {
+        "$ref": "#/definitions/BusinessChannel"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "path",
+          "name": "businessChannelId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "fields",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "path": "/ncc/channels/{businessChannelId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/channels/{businessChannelId}{?fields}"
+    },
+    "criterion bid-weight": {
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "path",
+          "name": "ownerId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "codes",
+          "required": false,
+          "type": "ref"
+        },
+        {
+          "in": "query",
+          "name": "bidWeight",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "path": "/ncc/criterion/{ownerId}/bidWeight",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/criterion/{ownerId}/bidWeight{?codes,bidWeight}"
+    },
+    "criterion list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "ownerId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "enum": [
+            "SD",
+            "AG",
+            "GN",
+            "AD",
+            "RL",
+            "RP",
+            "DV"
+          ],
+          "in": "query",
+          "name": "type",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/criterion/{ownerId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/criterion/{ownerId}{?type}"
+    },
+    "criterion update": {
+      "body": {
+        "items": {
+          "$ref": "#/definitions/CriterionRequest"
+        },
+        "type": "array"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "path",
+          "name": "ownerId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "enum": [
+            "SD",
+            "AG",
+            "GN",
+            "AD",
+            "RL",
+            "RP",
+            "DV"
+          ],
+          "in": "path",
+          "name": "type",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/criterion/{ownerId}/{type}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/criterion/{ownerId}/{type}"
+    },
+    "criterion-dictionary get": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "type",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/criterion-dictionary/{type}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/criterion-dictionary/{type}"
+    },
+    "documents create": {
+      "body": {
+        "items": {
+          "$ref": "#/definitions/Document"
+        },
+        "type": "array"
+      },
+      "effect": "write",
+      "method": "POST",
+      "params": [],
+      "path": "/tool/document",
+      "source": "ncc-heroes-tool",
+      "template": "/tool/document"
+    },
+    "documents list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [],
+      "path": "/tool/document",
+      "source": "ncc-heroes-tool",
+      "template": "/tool/document"
+    },
+    "documents upload": {
+      "effect": "write",
+      "method": "POST",
+      "params": [
+        {
+          "in": "formData",
+          "name": "file",
+          "required": true,
+          "type": "file"
+        },
+        {
+          "in": "query",
+          "name": "data",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/tool/file/upload",
+      "source": "ncc-heroes-tool",
+      "template": "/tool/file/upload{?data}"
+    },
+    "estimate average-position-bid": {
+      "body": {
+        "$ref": "#/definitions/RequestWithPosition"
+      },
+      "effect": "read",
+      "method": "POST",
+      "params": [
+        {
+          "enum": [
+            "id",
+            "keyword"
+          ],
+          "in": "path",
+          "name": "type",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/estimate/average-position-bid/{type}",
+      "source": "estimate",
+      "template": "/estimate/average-position-bid/{type}"
+    },
+    "estimate exposure-minimum-bid": {
+      "body": {
+        "$ref": "#/definitions/Request"
+      },
+      "effect": "read",
+      "method": "POST",
+      "params": [
+        {
+          "enum": [
+            "id",
+            "keyword"
+          ],
+          "in": "path",
+          "name": "type",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/estimate/exposure-minimum-bid/{type}",
+      "source": "estimate",
+      "template": "/estimate/exposure-minimum-bid/{type}"
+    },
+    "estimate median-bid": {
+      "body": {
+        "$ref": "#/definitions/Request"
+      },
+      "effect": "read",
+      "method": "POST",
+      "params": [
+        {
+          "enum": [
+            "id",
+            "keyword"
+          ],
+          "in": "path",
+          "name": "type",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/estimate/median-bid/{type}",
+      "source": "estimate",
+      "template": "/estimate/median-bid/{type}"
+    },
+    "estimate performance": {
+      "body": {
+        "$ref": "#/definitions/RequestPerformance"
+      },
+      "effect": "read",
+      "method": "POST",
+      "params": [
+        {
+          "enum": [
+            "id",
+            "keyword"
+          ],
+          "in": "path",
+          "name": "type",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/estimate/performance/{type}",
+      "source": "estimate",
+      "template": "/estimate/performance/{type}"
+    },
+    "estimate performance-bulk": {
+      "body": {
+        "$ref": "#/definitions/RequestPerformanceBulk"
+      },
+      "effect": "read",
+      "method": "POST",
+      "params": [],
+      "path": "/estimate/performance-bulk",
+      "source": "estimate",
+      "template": "/estimate/performance-bulk"
+    },
+    "inspect-history get": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/inspect-history/{id}",
+      "source": "ncc-inspect-history",
+      "template": "/ncc/inspect-history/{id}"
+    },
+    "inspect-history lookup": {
+      "body": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "effect": "read",
+      "method": "POST",
+      "params": [],
+      "path": "/ncc/inspect-history",
+      "source": "ncc-inspect-history",
+      "template": "/ncc/inspect-history"
+    },
+    "ip-exclusions create": {
+      "body": {
+        "$ref": "#/definitions/IpExclusion"
+      },
+      "effect": "write",
+      "method": "POST",
+      "params": [],
+      "path": "/tool/ip-exclusions",
+      "source": "ncc-heroes-tool",
+      "template": "/tool/ip-exclusions"
+    },
+    "ip-exclusions delete": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "path": "/tool/ip-exclusions/{id}",
+      "source": "ncc-heroes-tool",
+      "template": "/tool/ip-exclusions/{id}"
+    },
+    "ip-exclusions delete-many": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "path": "/tool/ip-exclusions",
+      "source": "ncc-heroes-tool",
+      "template": "/tool/ip-exclusions{?ids}"
+    },
+    "ip-exclusions list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [],
+      "path": "/tool/ip-exclusions",
+      "source": "ncc-heroes-tool",
+      "template": "/tool/ip-exclusions"
+    },
+    "ip-exclusions update": {
+      "body": {
+        "$ref": "#/definitions/IpExclusion"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [],
+      "path": "/tool/ip-exclusions",
+      "source": "ncc-heroes-tool",
+      "template": "/tool/ip-exclusions"
+    },
+    "keywords by-adgroup": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "nccAdgroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "baseSearchId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "recordSize",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "enum": [
+            "PREVIOUS",
+            "NEXT"
+          ],
+          "in": "query",
+          "name": "selector",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/keywords",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/keywords{?nccAdgroupId,baseSearchId,recordSize,selector}"
+    },
+    "keywords by-ids": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/keywords",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/keywords{?ids}"
+    },
+    "keywords by-label": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "nccLabelId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/keywords",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/keywords{?nccLabelId}"
+    },
+    "keywords create": {
+      "body": {
+        "items": {
+          "$ref": "#/definitions/KeywordRequest"
+        },
+        "type": "array"
+      },
+      "effect": "write",
+      "method": "POST",
+      "params": [
+        {
+          "in": "query",
+          "name": "nccAdgroupId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/keywords",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/keywords{?nccAdgroupId}"
+    },
+    "keywords delete": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "path",
+          "name": "nccKeywordId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/keywords/{nccKeywordId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/keywords/{nccKeywordId}"
+    },
+    "keywords delete-many": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/keywords",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/keywords{?ids}"
+    },
+    "keywords get": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "nccKeywordId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/keywords/{nccKeywordId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/keywords/{nccKeywordId}"
+    },
+    "keywords update": {
+      "body": {
+        "$ref": "#/definitions/KeywordRequest"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "path",
+          "name": "nccKeywordId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "enum": [
+            "userLock",
+            "bidAmt",
+            "links",
+            "inspect"
+          ],
+          "in": "query",
+          "name": "fields",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/keywords/{nccKeywordId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/keywords/{nccKeywordId}{?fields}"
+    },
+    "keywords update-many": {
+      "body": {
+        "items": {
+          "$ref": "#/definitions/KeywordRequest"
+        },
+        "type": "array"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "enum": [
+            "userLock",
+            "bidAmt",
+            "links",
+            "inspect"
+          ],
+          "in": "query",
+          "name": "fields",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/keywords",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/keywords{?fields}"
+    },
+    "keywordstool list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "siteId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "biztpId",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "in": "query",
+          "name": "hintKeywords",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "event",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "in": "query",
+          "name": "month",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "in": "query",
+          "name": "showDetail",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "path": "/keywordstool",
+      "source": "ncc-keywordstool",
+      "template": "/keywordstool"
+    },
+    "label-refs update": {
+      "body": {
+        "items": {
+          "$ref": "#/definitions/LabelRef"
+        },
+        "type": "array"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [],
+      "path": "/ncc/label-refs",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/label-refs"
+    },
+    "labels list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [],
+      "path": "/ncc/labels",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/labels"
+    },
+    "labels update": {
+      "body": {
+        "$ref": "#/definitions/Label"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [],
+      "path": "/ncc/labels",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/labels"
+    },
+    "managed-keywords list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "keywords",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/managedKeyword",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/managedKeyword{?keywords}"
+    },
+    "managed-keywords lookup": {
+      "body": {
+        "$ref": "#/definitions/ManagedKeywordRequest"
+      },
+      "effect": "read",
+      "method": "POST",
+      "params": [],
+      "path": "/ncc/managedKeyword",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/managedKeyword"
+    },
+    "manager-accounts child-ad-accounts": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "managerAccountNo",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "in": "query",
+          "name": "page",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "in": "query",
+          "name": "size",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "path": "/manager-accounts/{managerAccountNo}/child-ad-accounts",
+      "source": "atower",
+      "template": "/manager-accounts/{managerAccountNo}/child-ad-accounts"
+    },
+    "manager-accounts list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "page",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "in": "query",
+          "name": "size",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "path": "/manager-accounts",
+      "source": "atower",
+      "template": "/manager-accounts"
+    },
+    "master-reports create": {
+      "body": {
+        "$ref": "#/definitions/RequestJob"
+      },
+      "effect": "write",
+      "method": "POST",
+      "params": [],
+      "path": "/master-reports",
+      "source": "master-report",
+      "template": "/master-reports"
+    },
+    "master-reports delete": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/master-reports/{id}",
+      "source": "master-report",
+      "template": "/master-reports/{id}"
+    },
+    "master-reports delete-all": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [],
+      "path": "/master-reports",
+      "source": "master-report",
+      "template": "/master-reports"
+    },
+    "master-reports get": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/master-reports/{id}",
+      "source": "master-report",
+      "template": "/master-reports/{id}"
+    },
+    "master-reports list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [],
+      "path": "/master-reports",
+      "source": "master-report",
+      "template": "/master-reports"
+    },
+    "npc-estimate average-position-bid": {
+      "body": {
+        "$ref": "#/definitions/NpcRequestAveragePositionBid"
+      },
+      "effect": "read",
+      "method": "POST",
+      "params": [
+        {
+          "enum": [
+            "id",
+            "keyword"
+          ],
+          "in": "path",
+          "name": "type",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/npc-estimate/average-position-bid/{type}",
+      "source": "estimate",
+      "template": "/npc-estimate/average-position-bid/{type}"
+    },
+    "npc-estimate exposure-minimum-bid": {
+      "body": {
+        "$ref": "#/definitions/NpcRequestMinMaxBid"
+      },
+      "effect": "read",
+      "method": "POST",
+      "params": [
+        {
+          "enum": [
+            "id",
+            "keyword"
+          ],
+          "in": "path",
+          "name": "type",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/npc-estimate/exposure-minimum-bid/{type}",
+      "source": "estimate",
+      "template": "/npc-estimate/exposure-minimum-bid/{type}"
+    },
+    "npc-estimate performance": {
+      "body": {
+        "$ref": "#/definitions/NpcRequestPerformance"
+      },
+      "effect": "read",
+      "method": "POST",
+      "params": [],
+      "path": "/npc-estimate/performance",
+      "source": "estimate",
+      "template": "/npc-estimate/performance"
+    },
+    "npla-estimate average-position-bid": {
+      "body": {
+        "$ref": "#/definitions/RequestWithPosition"
+      },
+      "effect": "read",
+      "method": "POST",
+      "params": [
+        {
+          "enum": [
+            "id",
+            "product"
+          ],
+          "in": "path",
+          "name": "type",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/npla-estimate/average-position-bid/{type}",
+      "source": "estimate",
+      "template": "/npla-estimate/average-position-bid/{type}"
+    },
+    "npla-estimate exposure-minimum-bid": {
+      "body": {
+        "$ref": "#/definitions/NPLARequest"
+      },
+      "effect": "read",
+      "method": "POST",
+      "params": [
+        {
+          "enum": [
+            "id",
+            "product"
+          ],
+          "in": "path",
+          "name": "type",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/npla-estimate/exposure-minimum-bid/{type}",
+      "source": "estimate",
+      "template": "/npla-estimate/exposure-minimum-bid/{type}"
+    },
+    "product-groups list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [],
+      "path": "/ncc/product-groups",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/product-groups"
+    },
+    "purchasable-place-channels list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "type",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "path": "/ncc/purchasable-place-channels",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/purchasable-place-channels{?type}"
+    },
+    "restricted-keywords create": {
+      "body": {
+        "items": {
+          "$ref": "#/definitions/AdgroupRestrictKwd"
+        },
+        "type": "array"
+      },
+      "effect": "write",
+      "method": "POST",
+      "params": [
+        {
+          "in": "path",
+          "name": "adgroupId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/adgroups/{adgroupId}/restricted-keywords",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/adgroups/{adgroupId}/restricted-keywords"
+    },
+    "restricted-keywords delete-many": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "path",
+          "name": "adgroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/adgroups/{adgroupId}/restricted-keywords",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/adgroups/{adgroupId}/restricted-keywords{?ids}"
+    },
+    "restricted-keywords list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "default": "KEYWORD_PLUS_RESTRICT",
+          "enum": [
+            "KEYWORD_PLUS_RESTRICT",
+            "EXP_SEARCH",
+            "EXP_SEARCH_SUBSTRING"
+          ],
+          "in": "query",
+          "name": "type",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "in": "path",
+          "name": "adgroupId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/adgroups/{adgroupId}/restricted-keywords",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/adgroups/{adgroupId}/restricted-keywords?type=KEYWORD_PLUS_RESTRICT"
+    },
+    "shared-budgets create": {
+      "body": {
+        "$ref": "#/definitions/SharedBudgetRequest"
+      },
+      "effect": "write",
+      "method": "POST",
+      "params": [],
+      "path": "/ncc/shared-budgets",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/shared-budgets"
+    },
+    "shared-budgets delete-many": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/shared-budgets",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/shared-budgets{?ids}"
+    },
+    "shared-budgets exclude-adgroups": {
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/shared-budgets/adgroups",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/shared-budgets/adgroups{?ids}"
+    },
+    "shared-budgets exclude-campaigns": {
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/shared-budgets/campaigns",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/shared-budgets/campaigns{?ids}"
+    },
+    "shared-budgets get": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "sharedBudgetId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/shared-budgets/{sharedBudgetId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/shared-budgets/{sharedBudgetId}"
+    },
+    "shared-budgets list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [],
+      "path": "/ncc/shared-budgets",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/shared-budgets"
+    },
+    "shared-budgets update": {
+      "body": {
+        "$ref": "#/definitions/SharedBudgetRequest"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "path",
+          "name": "sharedBudgetId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/shared-budgets/{sharedBudgetId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/shared-budgets/{sharedBudgetId}"
+    },
+    "shared-budgets update-many": {
+      "body": {
+        "items": {
+          "$ref": "#/definitions/SharedBudgetRequest"
+        },
+        "type": "array"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "query",
+          "name": "fields",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "path": "/ncc/shared-budgets",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/shared-budgets{?fields}"
+    },
+    "stat-reports create": {
+      "body": {
+        "$ref": "#/definitions/StatReportJob"
+      },
+      "effect": "write",
+      "method": "POST",
+      "params": [],
+      "path": "/stat-reports",
+      "source": "ncc-report",
+      "template": "/stat-reports"
+    },
+    "stat-reports delete": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [
+        {
+          "in": "path",
+          "name": "reportJobId",
+          "required": true,
+          "type": "ref"
+        }
+      ],
+      "path": "/stat-reports/{reportJobId}",
+      "source": "ncc-report",
+      "template": "/stat-reports/{reportJobId}"
+    },
+    "stat-reports delete-all": {
+      "effect": "delete",
+      "method": "DELETE",
+      "params": [],
+      "path": "/stat-reports",
+      "source": "ncc-report",
+      "template": "/stat-reports"
+    },
+    "stat-reports get": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "path",
+          "name": "reportJobId",
+          "required": true,
+          "type": "ref"
+        }
+      ],
+      "path": "/stat-reports/{reportJobId}",
+      "source": "ncc-report",
+      "template": "/stat-reports/{reportJobId}"
+    },
+    "stat-reports list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [],
+      "path": "/stat-reports",
+      "source": "ncc-report",
+      "template": "/stat-reports"
+    },
+    "stats by-ids": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "enum": [
+            "impCnt",
+            "clkCnt",
+            "salesAmt",
+            "ctr",
+            "cpc",
+            "avgRnk",
+            "ccnt",
+            "recentAvgRnk",
+            "recentAvgCpc",
+            "pcNxAvgRnk",
+            "mblNxAvgRnk",
+            "crto",
+            "convAmt",
+            "ror",
+            "cpConv",
+            "viewCnt",
+            "purchaseCcnt",
+            "purchaseConvAmt",
+            "purchaseRor"
+          ],
+          "in": "query",
+          "name": "fields",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "timeRange",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "enum": [
+            "today",
+            "yesterday",
+            "last7days",
+            "last30days",
+            "lastweek",
+            "lastmonth",
+            "lastquarter"
+          ],
+          "in": "query",
+          "name": "datePreset",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "enum": [
+            "allDays"
+          ],
+          "in": "query",
+          "name": "timeIncrement",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "enum": [
+            "pcMblTp",
+            "dayw",
+            "hh24",
+            "regnNo"
+          ],
+          "in": "query",
+          "name": "breakdown",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/stats",
+      "source": "ncc-report",
+      "template": "/stats{?ids,fields,timeRange,datePreset,timeIncrement,breakdown}"
+    },
+    "stats by-type": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "statType",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/stats",
+      "source": "ncc-report",
+      "template": "/stats{?id,statType}"
+    },
+    "stats get": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "enum": [
+            "impCnt",
+            "clkCnt",
+            "salesAmt",
+            "ctr",
+            "cpc",
+            "avgRnk",
+            "ccnt",
+            "recentAvgRnk",
+            "recentAvgCpc",
+            "pcNxAvgRnk",
+            "mblNxAvgRnk",
+            "crto",
+            "convAmt",
+            "ror",
+            "cpConv",
+            "viewCnt",
+            "purchaseCcnt",
+            "purchaseConvAmt",
+            "purchaseRor"
+          ],
+          "in": "query",
+          "name": "fields",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "timeRange",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "enum": [
+            "today",
+            "yesterday",
+            "last7days",
+            "last30days",
+            "lastweek",
+            "lastmonth",
+            "lastquarter"
+          ],
+          "in": "query",
+          "name": "datePreset",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "enum": [
+            "1",
+            "allDays"
+          ],
+          "in": "query",
+          "name": "timeIncrement",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "enum": [
+            "pcMblTp",
+            "dayw",
+            "hh24",
+            "regnNo"
+          ],
+          "in": "query",
+          "name": "breakdown",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "path": "/stats",
+      "source": "ncc-report",
+      "template": "/stats{?id,fields,timeRange,datePreset,timeIncrement,breakdown}"
+    },
+    "targets by-owner": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "ownerId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "query",
+          "name": "types",
+          "required": false,
+          "type": "array"
+        }
+      ],
+      "path": "/ncc/targets",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/targets{?ownerId,types}"
+    },
+    "targets by-owners": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "ownerIds",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/targets",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/targets{?ownerIds}"
+    },
+    "targets update": {
+      "body": {
+        "$ref": "#/definitions/TargetRequest"
+      },
+      "effect": "write",
+      "method": "PUT",
+      "params": [
+        {
+          "in": "path",
+          "name": "targetId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/targets/{targetId}",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/targets/{targetId}"
+    },
+    "time-contracts by-adgroup": {
+      "effect": "read",
+      "method": "GET",
+      "params": [
+        {
+          "in": "query",
+          "name": "adgroupId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "path": "/ncc/time-contracts",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/time-contracts{?adgroupId}"
+    },
+    "time-contracts list": {
+      "effect": "read",
+      "method": "GET",
+      "params": [],
+      "path": "/ncc/time-contracts",
+      "source": "ncc-heroes-ncc",
+      "template": "/ncc/time-contracts"
+    }
+  },
+  "source": "https://naver.github.io/searchad-apidoc/",
+  "sources": {
+    "atower": "60f985901976531c0aec226f83ec6844f506f5432a2c3ef5c41e2b52c3d9192a",
+    "estimate": "55d0fa4a8b40471f5ccb9e1a69a36557bf459d42215f63c2497650415e4f350b",
+    "master-report": "f2960603415c316e57274bfef0d198ede6990e91af03b2a9497cf56daba969a0",
+    "ncc-heroes-billing": "04f824e76da145d7ae3c470312b9fd8cb116529896b96f7370d66d69d1c8e932",
+    "ncc-heroes-ncc": "8c984184370035996068912e0642df346b03be4cc565816aa82e4d82381c9c81",
+    "ncc-heroes-tool": "863e1f7bbc00d1222e351c31b930adf9d3207b4b5a5242df5ddd7078e2c26059",
+    "ncc-inspect-history": "6fb15cb7df9b876cd25ac68685dd70b9d2cd14d254083bdf01e2c29754cace53",
+    "ncc-keywordstool": "2b740259ce6939317684e66bf6fd767fb806a613f7b1d78fcc254be7a77689fa",
+    "ncc-report": "f30a3f43e4b11a442de17ef19861a007b0f5bc52151ea1ac2d18c1269731c1b5"
+  }
+}

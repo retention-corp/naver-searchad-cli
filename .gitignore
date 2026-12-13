@@ -1,0 +1,17 @@
+/naver-searchad
+/naver-searchad.exe
+/dist/
+/reports/
+/PLAN.md
+/GRILL-ME.md
+/.claude/
+/.orca/
+/.codex/
+/request.json
+__pycache__/
+.env*
+*.csv
+*.tsv
+*.job
+*.part
+.DS_Store
