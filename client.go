@@ -40,7 +40,7 @@ func newClient(o options) (*client, error) {
 	c.secret = os.Getenv("NAVER_ADS_SECRET_KEY")
 	c.customer = os.Getenv("NAVER_ADS_CUSTOMER_ID")
 	if c.key == "" || c.secret == "" || !digits.MatchString(c.customer) || strings.HasPrefix(c.key, "op://") || strings.HasPrefix(c.secret, "op://") {
-		return nil, errors.New("로컬 환경변수 NAVER_ADS_API_KEY, NAVER_ADS_SECRET_KEY, NAVER_ADS_CUSTOMER_ID를 확인하세요. 1Password 참조는 op run으로 주입하세요.")
+		return nil, errors.New("README.md의 '실제 계정 연결'을 참고해 현재 터미널의 NAVER_ADS_API_KEY(엑세스라이선스), NAVER_ADS_SECRET_KEY(비밀키), NAVER_ADS_CUSTOMER_ID(숫자)를 확인하세요.")
 	}
 	return c, nil
 }
