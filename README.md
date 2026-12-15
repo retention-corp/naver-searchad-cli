@@ -47,7 +47,9 @@ Get-FileHash .\naver-searchad-windows-x64.zip -Algorithm SHA256
 .\naver-searchad.exe keywords compare --demo 커피 원두 콜드브루
 ```
 
-결과에 `"mode": "demo"`와 `"status": "ok"`가 보이면 성공입니다. 커피의 PC 검색량은 120회, 모바일은 10회 미만입니다. 모바일을 0~9회로 계산해 합계는 120~129회입니다. 키워드를 바꿔도 `--demo`의 수치는 예시입니다.
+결과에 `"mode": "demo"`와 `"status": "ok"`가 보이면 성공입니다. 키워드를 바꿔도 `--demo`의 수치는 예시입니다.
+
+데모에서 커피의 월간 검색량은 PC 120회, 모바일 10회 미만입니다. 모바일 검색량은 0회부터 9회까지 가능하므로 합계는 **최소 120회, 최대 129회**입니다.
 
 <details>
 <summary>커피의 JSON 결과 보기</summary>
